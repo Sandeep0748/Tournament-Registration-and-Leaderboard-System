@@ -18,6 +18,7 @@ app.get('/', (req, res) => {
   res.json({
     success: true,
     message: 'Tournament Registration & Leaderboard API is running',
+    version: '1.0.0',
   });
 });
 
