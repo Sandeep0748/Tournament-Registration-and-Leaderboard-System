@@ -1,0 +1,223 @@
+{
+  "info": {
+    "name": "Tournament Registration & Leaderboard API",
+    "description": "API for managing tournament registrations and leaderboards",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://tournament-registration-and-leaderboard.onrender.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        },
+        "description": "Check if API is running"
+      }
+    },
+    {
+      "name": "Players",
+      "item": [
+        {
+          "name": "Create Player",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sandeep\",\n  \"email\": \"abc@gmail.com\",\n  \"country\": \"India\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/players",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "players"]
+            },
+            "description": "Create a new player"
+          }
+        },
+        {
+          "name": "Search Players",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/players/search?name=Sandeep",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "players", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Sandeep",
+                  "description": "Player name to search"
+                }
+              ]
+            },
+            "description": "Search players by name"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tournaments",
+      "item": [
+        {
+          "name": "Create Tournament",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"PUBG Championship\",\n  \"maxPlayers\": 50\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tournaments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tournaments"]
+            },
+            "description": "Create a new tournament"
+          }
+        },
+        {
+          "name": "Register Player",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerId\": \"{{playerId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tournaments/:id/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tournaments", ":id", "register"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{tournamentId}}",
+                  "description": "Tournament ID"
+                }
+              ]
+            },
+            "description": "Register a player for a tournament"
+          }
+        },
+        {
+          "name": "Submit Score",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerId\": \"{{playerId}}\",\n  \"score\": 120\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tournaments/:id/score",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tournaments", ":id", "score"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{tournamentId}}",
+                  "description": "Tournament ID"
+                }
+              ]
+            },
+            "description": "Submit or update player score"
+          }
+        },
+        {
+          "name": "Get Leaderboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tournaments/:id/leaderboard?page=1&limit=10&sort=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tournaments", ":id", "leaderboard"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Items per page"
+                },
+                {
+                  "key": "sort",
+                  "value": "desc",
+                  "description": "Sort order (asc/desc)"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{tournamentId}}",
+                  "description": "Tournament ID"
+                }
+              ]
+            },
+            "description": "Get tournament leaderboard with pagination"
+          }
+        },
+        {
+          "name": "Get Player Rank",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tournaments/:id/player/:playerId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tournaments", ":id", "player", ":playerId"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{tournamentId}}",
+                  "description": "Tournament ID"
+                },
+                {
+                  "key": "playerId",
+                  "value": "{{playerId}}",
+                  "description": "Player ID"
+                }
+              ]
+            },
+            "description": "Get specific player's rank in tournament"
+          }
+        }
+      ]
+    }
+  ]
+}

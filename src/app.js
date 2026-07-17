@@ -14,6 +14,13 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/api/players', playerRoutes);
 app.use('/api/tournaments', tournamentRoutes);
 
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Tournament Registration & Leaderboard API is running',
+  });
+});
+
 app.use(notFound);
 app.use(errorHandler);
 
